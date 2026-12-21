@@ -1,0 +1,50 @@
+<template
+  ><div class={mapClass} role="img" aria-label={label}>
+    <div class="scene" style={camera}>
+      <template for:each={layers} for:item="layer">
+        <div key={layer.name} class={layer.classes} style={layer.style}>
+          <img src={dayImage} alt="" draggable="false" /><img
+            class="night"
+            src={nightImage}
+            alt=""
+            draggable="false"
+          /></div></template
+      ><svg viewBox="0 0 1585 850" aria-hidden="true">
+        <path
+          class="route"
+          lwc:ref="route"
+          d="M275 226 H1340 a110 110 0 0 1 0 220 H250 a113 113 0 0 0 0 226 H1360"
+        />
+        <template for:each={checks} for:item="check">
+          <g key={check.key} transform={check.transform}>
+            <circle
+              r={check.radius}
+              fill="#00795d"
+              stroke="white"
+              stroke-width="3"
+            ></circle>
+            <path
+              d="M-8 0l6 6 11 -13"
+              fill="none"
+              stroke="white"
+              stroke-width="4"
+            ></path>
+          </g>
+        </template>
+        <rect
+          class="halo"
+          rx="21"
+          x={active.left}
+          y={active.top}
+          width={active.w}
+          height={active.h}
+        ></rect>
+        <g lwc:ref="car" fill="#ffcb19" stroke="#122239" stroke-width="3">
+          <rect x="-24" y="-13" width="48" height="26" rx="10" />
+          <path fill="#184466" d="M-15 -9H9L15 0 9 9H-15Z" />
+          <rect x="-10" y="-9" width="15" height="18" rx="3" stroke="none" />
+          <path stroke="white" d="M21 -8v5M21 3v5" />
+        </g>
+      </svg>
+    </div></div
+></template>

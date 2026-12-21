@@ -1,0 +1,52 @@
+<template>
+  <main lwc:ref="application">
+    <header>
+      <h1><span aria-hidden="true">☁</span> Salesforce Revenue City</h1>
+      <nav aria-label="City settings">
+        <button onclick={togglePanel} aria-expanded={open}>{panelLabel}</button>
+        <button onclick={toggleView}>{viewLabel}</button>
+        <button onclick={changeTheme} data-mode="day" aria-pressed={day}>
+          ☀ Day
+        </button>
+        <button onclick={changeTheme} data-mode="night" aria-pressed={night}>
+          ☾ Night
+        </button>
+      </nav>
+    </header>
+    <div class={workspace}>
+      <div class="city">
+        <div class="map-space">
+          <c-revenue-city-map
+            step={step}
+            zoom={zoom}
+            night={night}
+          ></c-revenue-city-map>
+        </div>
+        <progress
+          value={step}
+          max="24"
+          aria-label="Journey progress"
+        ></progress>
+        <footer>
+          <div class="info" aria-live="polite">
+            <small>{district}</small>
+            <h2>{title}</h2>
+            <div class="hint">{hint}</div>
+          </div>
+          <div class="buttons">
+            <button onclick={reset} disabled={start}>↺ Reset</button>
+            <button onclick={previous} disabled={start}>← Previous</button>
+            <button class="next" onclick={next} disabled={end}>
+              NEXT STEP →
+            </button>
+          </div>
+        </footer>
+      </div>
+      <c-revenue-city-transaction
+        lwc:if={open}
+        step={step}
+        district={district}
+      ></c-revenue-city-transaction>
+    </div>
+  </main>
+</template>

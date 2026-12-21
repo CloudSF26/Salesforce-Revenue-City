@@ -1,0 +1,105 @@
+<template>
+  <aside class="panel" aria-label="Simulated transaction" tabindex="-1">
+    <small>SIMULATED TRANSACTION · USD</small>
+    <h3>{scenario.customer}</h3>
+    <p>{scenario.qty} enterprise licenses · {scenario.months} months</p>
+    <template lwc:if={record}>
+      <small>{district}</small>
+      <h3>{title}</h3>
+      <button lwc:if={browsing} data-record={current} onclick={inspect}>
+        ← Back to {title}
+      </button>
+      <div lwc:if={report} class="metric">
+        Revenue recognized<b>{earned}</b>
+        <meter
+          min="0"
+          max={state.net}
+          value={state.earned}
+          aria-label="Revenue recognized"
+        ></meter
+        >1 of 12 service months complete
+      </div>
+      <article>
+        <small>{record.id}</small><strong>{record.type}</strong
+        ><em>{record.status}</em>
+        <dl>
+          <template for:each={fields} for:item="field"
+            ><div key={field.label}>
+              <dt>{field.label}</dt>
+              <dd>{field.value}</dd>
+            </div></template
+          >
+        </dl>
+        <details lwc:if={schedule}>
+          <summary>Monthly schedule</summary>
+          <dl>
+            <template for:each={periods} for:item="period"
+              ><div key={period.month}>
+                <dt>Month {period.month}</dt>
+                <dd>{period.value}</dd>
+              </div></template
+            >
+          </dl>
+        </details>
+        <template lwc:if={related.length}
+          ><small>RELATED RECORDS</small>
+          <div>
+            <template for:each={related} for:item="item"
+              ><button key={item.id} data-record={item.id} onclick={inspect}>
+                {item.id} · {item.type}
+              </button></template
+            >
+          </div></template
+        >
+        <details>
+          <summary>Record history</summary>
+          <dl>
+            <template for:each={history} for:item="entry"
+              ><div key={entry.step}>
+                <dt>Step {entry.step}</dt>
+                <dd>{entry.status}</dd>
+              </div></template
+            >
+          </dl>
+        </details>
+      </article>
+      <details>
+        <summary>All records ({all.length})</summary>
+        <template for:each={all} for:item="item"
+          ><button key={item.id} data-record={item.id} onclick={inspect}>
+            {item.id} · {item.type}
+          </button></template
+        >
+      </details>
+    </template>
+    <article lwc:else>
+      <strong>From campaign to revenue</strong>
+      <p>
+        Follow one subscription sale through all six districts. Select Next Step
+        to launch the campaign.
+      </p>
+      <dl>
+        <div>
+          <dt>Seller</dt>
+          <dd>{scenario.seller}</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd>{scenario.contact}</dd>
+        </div>
+        <div>
+          <dt>List / seat / month</dt>
+          <dd>{rate}</dd>
+        </div>
+        <div>
+          <dt>Proposed discount</dt>
+          <dd>{discount}</dd>
+        </div>
+        <div>
+          <dt>Billing</dt>
+          <dd>Monthly · Net 30</dd>
+        </div>
+      </dl>
+    </article>
+  </aside></template
+>

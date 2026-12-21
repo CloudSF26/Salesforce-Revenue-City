@@ -1,0 +1,12 @@
+{
+  "name": "salesforce-revenue-city",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "sfdx-lwc-jest -- --runInBand",
+    "test:unit": "sfdx-lwc-jest"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "7.0.2"
+  }
+}
