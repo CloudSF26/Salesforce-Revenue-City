@@ -115,4 +115,6 @@ flowchart TD
 ```
 🛠️ Technology Stack
 Salesforce Experience Cloud • Lightning Web Components • Lightning Web Runtime • JavaScript • HTML • CSS • SVG • Salesforce Static Resources
-Developed by Ashish Kumar
+
+Developed By 
+Ashish Kumar
