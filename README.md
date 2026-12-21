@@ -1,12 +1,19 @@
-Salesforce Lead-to-Revenue City
+<h1>Salesforce Lead-to-Revenue Process</h1>
 
 An interactive, city-based Salesforce business process simulator that visualizes the complete Lead-to-Revenue lifecycle.
 
 Travel through six business districts and 23 interconnected business processes, following a single customer transaction from the initial marketing campaign to financial reporting.
 
 Each building represents a business process, and the journey illustrates how customer information, products, quotations, contracts, invoices and payments are connected across the enterprise.
-🌐 Live Demonstration
-🚀 Launch Salesforce Revenue City
+_________________________________________________________________________________________________________________________________________________________________________________________________
+**🌐 Live Demonstration**
+
+**OPEN LINK IN INCOGNITO WINDOW** || Visit: [https://ashish-9134-sf-dev-ed.develop.my.site.com/revenuecity]
+
+No Salesforce login is required when guest access is configured.
+
+Use the link and interact with Experience Cloud site and follow the entire simulated Salesforce's Sales and Revenue process with a mock transaction 
+
 The application is built using Salesforce Experience Cloud and Lightning Web Components (LWC). All business records and financial transactions are simulated.
 Business scenario
 A software company sells 100 enterprise software licenses to ABC Corporation through a 12-month subscription.
@@ -19,9 +26,9 @@ List price per license	$100/month
 Discount	10%
 Monthly billing	$9,000
 Total contract value	$108,000
+_________________________________________________________________________________________________________________________________________________________________________________________________
+**🧭 How to Navigate**
 
-
-🧭 How to Navigate
 Begin at the illuminated START gate and follow the vehicle as it travels through the city.
 Control	Description
 NEXT STEP →	Advance to the next business process
@@ -33,9 +40,9 @@ City Overview	View the entire city
 Show / Hide Transaction	Display or collapse the transaction details
 Related Records	Explore connected business records
 Record History	Review record status changes
+_________________________________________________________________________________________________________________________________________________________________________________________________
+**Visual indicators**
 
-
-Visual indicators
 - 🟡 Illuminated building — Current business process.
 - ✅ Green checkmark — Completed business process.
 - 🚗 Moving vehicle — Transaction progression.
@@ -113,8 +120,11 @@ flowchart TD
     style D5 fill:#dcfce7,stroke:#16a34a,color:#166534
     style D6 fill:#fef3c7,stroke:#d97706,color:#92400e
 ```
-🛠️ Technology Stack
+_________________________________________________________________________________________________________________________________________________________________________________________________
+**🛠️ Technology Stack**
+
 Salesforce Experience Cloud • Lightning Web Components • Lightning Web Runtime • JavaScript • HTML • CSS • SVG • Salesforce Static Resources
 
+_________________________________________________________________________________________________________________________________________________________________________________________________
 Developed By 
 Ashish Kumar
